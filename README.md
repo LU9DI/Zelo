@@ -189,6 +189,21 @@ If you are exploring the project, the most useful contributions at this stage ar
 
 A project license has not yet been selected. Until a license is added to this repository, do not assume that the source code is available for unrestricted reuse, modification, or redistribution.
 
+## Development workflow and AI-agent guidance
+
+Zelo uses a specification-first, evidence-gated workflow. Project instructions and skills for compatible AI coding agents are maintained in the repository:
+
+- [Agent instructions](AGENTS.md)
+- [Spec Kit and development workflow](docs/DEVELOPMENT_WORKFLOW.md)
+- [Project constitution (draft; owner ratification pending)](.specify/memory/constitution.md)
+- [Privacy research skill](.agents/skills/zelo-privacy-research/SKILL.md)
+- [Platform feasibility skill](.agents/skills/zelo-platform-feasibility/SKILL.md)
+- [Evidence audit skill](.agents/skills/zelo-evidence-audit/SKILL.md)
+- [ai-memory evaluation and privacy safeguards](docs/AI_MEMORY.md)
+
+[GitHub Spec Kit](https://github.com/github/spec-kit) is the proposed spec-driven development workflow. [akitaonrails/ai-memory](https://github.com/akitaonrails/ai-memory) is documented as optional developer tooling only; it is **not installed, not required, and not part of the Zelo application**. Automatic memory capture remains deferred pending a privacy and security review.
+
+
 ## Get involved
 
 - **Repository:** https://github.com/LU9DI/Zelo
