@@ -6,21 +6,41 @@ Zelo uses specification-driven development to keep research, design, implementat
 
 [GitHub Spec Kit](https://github.com/github/spec-kit) provides a spec-driven workflow for AI coding agents. Its current process uses agent skills such as `/speckit-constitution`, `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, `/speckit-checklist`, `/speckit-tasks`, `/speckit-analyze`, `/speckit-implement`, and `/speckit-converge`.
 
+### Selected integration for Zelo: Cursor
+
+The selected integration target is Cursor, using the exact Spec Kit key `cursor-agent`. Cursor's IDE integration installs skills under `.cursor/skills/speckit-<command>/SKILL.md`. The IDE setup does not require a separate CLI for Cursor itself. However, automated workflow dispatch has additional `cursor-agent` CLI requirements and documented flags that can bypass workspace trust prompts and approve MCP/tool actions. Do not enable or invoke automated dispatch without separately reviewing those permissions.
+
+Official integration guide:  
+https://github.github.com/spec-kit/integrations/cursor-agent.html
+
 ### Adoption in this existing repository
 
-Do not initialize over the repository blindly. First create a reviewable baseline and inspect the target paths.
+The repository already contains a project constitution at `.specify/memory/constitution.md`, authored before Spec Kit initialization. Preserve it as an owner-reviewable baseline.
 
 Official existing-project guide:  
 https://github.com/github/spec-kit/blob/main/docs/how-to/existing-projects.md
 
-The documented adoption command is:
+The documented Windows-friendly installation and initialization sequence is:
 
-```bash
+```powershell
 uv tool install specify-cli
-specify init --here --force --integration <integration-key>
+specify version
+specify init --here --force --integration cursor-agent --script ps
 ```
 
-Replace `<integration-key>` with the key for the coding agent actually in use. The `--force` flag permits initialization in a non-empty directory and can replace conflicting managed files. Run it only after committing or otherwise preserving a baseline, then inspect the complete diff. Do not run it as an unreviewed setup step.
+Before running this sequence:
+
+1. Use the dedicated adoption branch and confirm the working tree is clean.
+2. Record the current commit and preserve the existing constitution.
+3. Review the installed Specify CLI version and its release notes.
+4. Run initialization only in the Zelo repository root.
+5. Inspect the complete diff, especially `.specify/memory/constitution.md`, `.cursor/`, generated scripts, templates, and configuration.
+6. Reject or revert unrelated changes, generated event hooks, or permission-expanding automation that has not been separately approved.
+
+The current Spec Kit upgrade documentation states that initialization preserves an existing `.specify/memory/constitution.md` and creates it from a template only when missing. This is useful guidance, not a substitute for verifying the actual output from the exact CLI version used:
+https://github.com/github/spec-kit/blob/main/docs/upgrade.md
+
+Do not use a floating or unreviewed CLI version for a release-critical workflow. Record the exact version used in the adoption report. Do not run `--force` from `main` or against an unpreserved working tree.
 
 ### Recommended Zelo flow
 
@@ -77,5 +97,7 @@ For every substantive task:
 - Spec Kit: https://github.com/github/spec-kit
 - Spec Kit quickstart: https://github.com/github/spec-kit/blob/main/docs/quickstart.md
 - Spec Kit adoption for existing repositories: https://github.com/github/spec-kit/blob/main/docs/how-to/existing-projects.md
+- Cursor integration: https://github.github.com/spec-kit/integrations/cursor-agent.html
+- Spec Kit upgrade and constitution preservation: https://github.com/github/spec-kit/blob/main/docs/upgrade.md
 - Agent Skills format: https://github.com/microsoft/skills
 - ai-memory: https://github.com/akitaonrails/ai-memory
